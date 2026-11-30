@@ -381,7 +381,7 @@ inductive Expr where
   | app (fn : Expr) (arg : Expr)
 
   /--
-  A lambda abstraction (aka anonymous functions). It introduces a new binder for
+  A lambda abstraction (aka an anonymous function). It introduces a new binder for
   variable `x` in scope for the lambda body.
 
   For example, the expression `fun x : Nat => x` is represented as
@@ -392,7 +392,7 @@ inductive Expr where
   | lam (binderName : Name) (binderType : Expr) (body : Expr) (binderInfo : BinderInfo)
 
   /--
-  A dependent arrow `(a : α) → β)` (aka forall-expression) where `β` may depend
+  A dependent arrow `(a : α) → β` (aka forall-expression) where `β` may depend
   on `a`. Note that this constructor is also used to represent non-dependent arrows
   where `β` does not depend on `a`.
 
@@ -435,7 +435,7 @@ inductive Expr where
   They are not really needed, but provide a more compact representation in memory
   for these two kinds of literals, and are used to implement efficient reduction
   in the elaborator and kernel. The "raw" natural number `2` can be represented
-  as `Expr.lit (.natVal 2)`. Note that, it is definitionally equal to:
+  as `Expr.lit (.natVal 2)`. Note that it is definitionally equal to:
   ```lean
   Expr.app (.const `Nat.succ []) (.app (.const `Nat.succ []) (.const `Nat.zero []))
   ```
